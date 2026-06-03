@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast — Jacquelyn Cobb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   Jacquelyn Cobb — shared styles
+   Palette: cool paper + sage + muted clay
+   Type: Newsreader (editorial serif) + DM Sans (UI)
+   =========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:      #F1F0EA;
+  --paper-soft: #FAFAF6;
+  --stone:      #E2E0D6;
+  --line:       #CFCDC1;
+  --ink:        #20251F;
+  --ink-soft:   #474C43;
+  --muted:      #7C8074;
+  --sage:       #5E7059;
+  --sage-dark:  #41503D;
+  --clay:       #8F6B55;
+  --off-white:  #FCFBF7;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px;
+  background: rgba(241, 240, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 0.5px solid var(--line);
+}
+.nav-name {
+  font-family: 'Newsreader', serif;
+  font-size: 18px; font-weight: 400;
+  color: var(--ink); letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.nav-right { display: flex; align-items: center; gap: 36px; }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-soft);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sage); }
+.nav-cta {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--off-white);
+  background: var(--sage); padding: 10px 20px;
+  text-decoration: none; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--sage-dark); }
+
+/* ── HERO (home) ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 48px 76px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 82% 28%, rgba(94,112,89,0.10) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 55% at 12% 72%, rgba(143,107,85,0.07) 0%, transparent 62%),
+    var(--paper);
+}
+.hero-rule {
+  position: absolute; top: 0; left: 48px; width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, var(--line) 18%, var(--line) 82%, transparent 100%);
+}
+.hero-side {
+  position: absolute; top: 50%; right: 48px; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 18px; position: relative;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-name {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 400; line-height: 0.92;
+  color: var(--ink); letter-spacing: -0.015em;
+  position: relative; opacity: 0;
+  animation: fadeUp 0.9s ease 0.35s forwards;
+}
+.hero-name em { font-style: normal; color: var(--sage); }
+.hero-tagline {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 300; font-style: normal;
+  color: var(--ink-soft); margin-top: 22px; max-width: 520px;
+  position: relative; opacity: 0;
+  animation: fadeUp 0.9s ease 0.5s forwards;
+}
+.hero-bottom {
+  display: flex; align-items: center; gap: 30px; margin-top: 42px;
+  opacity: 0; animation: fadeUp 0.9s ease 0.65s forwards;
+}
+.hero-cta {
+  display: inline-block; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--off-white); background: var(--ink);
+  padding: 14px 30px; text-decoration: none; transition: background 0.2s;
+}
+.hero-cta:hover { background: var(--sage-dark); }
+.hero-scroll {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-scroll::after { content: ''; width: 32px; height: 1px; background: var(--muted); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── WORK GRID (home) ── */
+.work-section {
+  padding: 80px 48px; background: var(--paper-soft);
+  border-top: 0.5px solid var(--line);
+}
+.section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 34px; padding-bottom: 16px; border-bottom: 0.5px solid var(--line);
+}
+.section-heading {
+  font-family: 'Newsreader', serif; font-size: 13px; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.section-count { font-size: 11px; color: var(--line); letter-spacing: 0.05em; }
+
+.work-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+.work-tile {
+  position: relative; overflow: hidden; aspect-ratio: 3/4;
+  cursor: pointer; text-decoration: none; display: block;
+  transition: transform 0.3s ease; background: var(--sage-dark);
+}
+.work-tile:hover { transform: translateY(-4px); }
+.tile-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform 0.5s ease;
+}
+.work-tile:hover .tile-photo { transform: scale(1.05); }
+.tile-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(22,28,20,0.82) 0%, rgba(22,28,20,0.15) 55%, rgba(22,28,20,0.05) 100%);
+  transition: opacity 0.3s ease;
+}
+.work-tile:hover .tile-overlay { opacity: 0.9; }
+.tile-content {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 18px 16px; z-index: 2;
+}
+.tile-num {
+  font-family: 'Newsreader', serif; font-size: 12px; font-style: normal;
+  color: rgba(255,255,255,0.5); margin-bottom: 4px;
+}
+.tile-name { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: 0.03em; line-height: 1.2; }
+.tile-sub { font-size: 10px; font-weight: 300; color: rgba(255,255,255,0.62); margin-top: 3px; letter-spacing: 0.04em; }
+.tile-arrow {
+  position: absolute; top: 14px; right: 14px; width: 28px; height: 28px;
+  border: 0.5px solid rgba(255,255,255,0.35); display: flex;
+  align-items: center; justify-content: center; opacity: 0;
+  transition: opacity 0.2s; font-size: 12px; color: #fff; z-index: 2;
+}
+.work-tile:hover .tile-arrow { opacity: 1; }
+.tile-stripe { position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 3; }
+
+/* ── ABOUT (home) ── */
+.about-section {
+  padding: 84px 48px; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center; border-top: 0.5px solid var(--line);
+}
+.about-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 18px; }
+.about-heading {
+  font-family: 'Newsreader', serif; font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 400; line-height: 1.12; color: var(--ink);
+}
+.about-heading em { font-style: normal; color: var(--sage); }
+.about-body {
+  font-family: 'Newsreader', serif; font-size: 17px; font-weight: 300;
+  line-height: 1.75; color: var(--ink-soft); margin-top: 24px;
+}
+.about-meta { display: flex; flex-direction: column; gap: 22px; }
+.about-meta-item { padding-left: 20px; border-left: 2px solid var(--sage); }
+.about-meta-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.about-meta-value { font-family: 'Newsreader', serif; font-size: 15px; font-weight: 300; color: var(--ink); line-height: 1.5; }
+
+/* ── CONTACT / FOOTER ── */
+.contact-section {
+  background: var(--ink); padding: 76px 48px;
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+}
+.contact-inner { display: flex; justify-content: space-between; align-items: flex-end; }
+.contact-heading {
+  font-family: 'Newsreader', serif; font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 400; color: var(--paper); line-height: 1.08;
+}
+.contact-heading em { font-style: normal; color: var(--sage); }
+.contact-sub {
+  font-family: 'Newsreader', serif; font-size: 16px; font-weight: 300;
+  font-style: normal; color: var(--muted); margin-top: 12px;
+}
+.contact-links { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+.contact-link {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; display: flex;
+  align-items: center; gap: 10px; transition: color 0.2s;
+}
+.contact-link:hover { color: var(--sage); }
+.contact-link::before { content: ''; width: 24px; height: 0.5px; background: currentColor; }
+.footer-rule { border: none; border-top: 0.5px solid rgba(255,255,255,0.08); margin: 48px 0 24px; }
+.footer-bottom {
+  display: flex; justify-content: space-between; font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ===========================================================
+   SUBPAGE STYLES
+   =========================================================== */
+.subpage-hero {
+  padding: 150px 48px 56px; position: relative; overflow: hidden;
+  border-bottom: 0.5px solid var(--line);
+}
+.subpage-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 70% at 85% 20%, rgba(94,112,89,0.10) 0%, transparent 65%), var(--paper);
+}
+.crumb {
+  position: relative; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px;
+  transition: color 0.2s;
+}
+.crumb:hover { color: var(--sage); }
+.subpage-eyebrow {
+  position: relative; font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 14px;
+}
+.subpage-title {
+  position: relative; font-family: 'Newsreader', serif;
+  font-size: clamp(40px, 6vw, 78px); font-weight: 400;
+  line-height: 0.98; letter-spacing: -0.015em; color: var(--ink);
+}
+.subpage-title em { font-style: normal; color: var(--sage); }
+.subpage-intro {
+  position: relative; font-family: 'Newsreader', serif;
+  font-size: clamp(16px, 2vw, 20px); font-weight: 300; font-style: normal;
+  color: var(--ink-soft); margin-top: 22px; max-width: 600px;
+}
+
+.subpage-body { padding: 64px 48px; max-width: 1100px; }
+.subpage-section-label {
+  font-family: 'Newsreader', serif; font-size: 13px; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  padding-bottom: 14px; border-bottom: 0.5px solid var(--line); margin-bottom: 30px;
+}
+
+/* piece cards */
+.piece-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.piece-card {
+  background: var(--paper-soft); border: 0.5px solid var(--line);
+  padding: 26px 28px; text-decoration: none; display: block;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.piece-card:hover { border-color: var(--sage); transform: translateY(-3px); }
+.piece-tag {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 12px; display: block;
+}
+.piece-title {
+  font-family: 'Newsreader', serif; font-size: 21px; font-weight: 400;
+  line-height: 1.25; color: var(--ink); margin-bottom: 10px;
+}
+.piece-desc { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.6; }
+.piece-meta {
+  margin-top: 16px; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.placeholder-note {
+  grid-column: 1 / -1; font-family: 'Newsreader', serif; font-style: normal;
+  font-size: 14px; color: var(--muted); background: var(--stone);
+  padding: 16px 20px; border-left: 2px solid var(--sage);
+}
+
+/* embed slots */
+.embed-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.embed-slot {
+  aspect-ratio: 9/16; background: var(--ink); border-radius: 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--muted); text-align: center; padding: 20px; text-decoration: none;
+  transition: transform 0.2s; position: relative; overflow: hidden;
+}
+.embed-slot:hover { transform: translateY(-3px); }
+.embed-slot i { font-size: 30px; color: var(--sage); margin-bottom: 12px; }
+.embed-slot span { font-size: 12px; letter-spacing: 0.05em; }
+
+.wide-cta {
+  margin: 8px 0 0; padding: 48px; background: var(--sage);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wide-cta-text { font-family: 'Newsreader', serif; font-size: clamp(24px, 3vw, 36px); color: var(--off-white); line-height: 1.1; }
+.wide-cta-text em { font-style: normal; }
+.wide-cta-btn {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--sage-dark); background: var(--off-white); padding: 15px 30px;
+  text-decoration: none; white-space: nowrap; transition: background 0.2s;
+}
+.wide-cta-btn:hover { background: var(--paper); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .nav-right { gap: 16px; }
+  .hero { padding: 0 24px 56px; }
+  .hero-side { display: none; }
+  .work-section { padding: 56px 24px; }
+  .work-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .about-section { padding: 56px 24px; grid-template-columns: 1fr; gap: 40px; }
+  .contact-section { padding: 56px 24px; }
+  .contact-inner { flex-direction: column; gap: 40px; align-items: flex-start; }
+  .contact-links { align-items: flex-start; }
+  .subpage-hero { padding: 120px 24px 44px; }
+  .subpage-body { padding: 48px 24px; }
+  .piece-grid { grid-template-columns: 1fr; }
+  .embed-row { grid-template-columns: repeat(2, 1fr); }
+  .wide-cta { flex-direction: column; gap: 24px; align-items: flex-start; padding: 32px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-name">Jacquelyn Cobb</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Work with me</a>
+  </div>
+</nav>
+
+<section class="subpage-hero">
+  <div class="subpage-hero-bg"></div>
+  <a href="index.html" class="crumb">&larr; Back to home</a>
+  <p class="subpage-eyebrow">03 — Podcast</p>
+  <h1 class="subpage-title">The Cancer<br><em>Letter Podcast.</em></h1>
+  <p class="subpage-intro">Co-host of The Cancer Letter Podcast, bringing the latest stories, groundbreaking research, and critical conversations shaping oncology to listeners each week.</p>
+  <div style="position:relative;display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:10px 18px;background:var(--sage);color:var(--off-white);font-size:11px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;">
+    <span style="font-size:13px;">&#9733;</span> Webby Award&ndash;nominated podcast host
+  </div>
+</section>
+
+<section class="subpage-body">
+  <p class="subpage-section-label">Listen</p>
+  <div style="margin-bottom:32px;">
+    <a href="https://www.youtube.com/playlist?list=PLmAD7tnQzU-Q879lF_7uVAln8bo0EsPZu" target="_blank" rel="noopener" class="piece-card" style="display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div>
+        <span class="piece-tag">YouTube &middot; Full playlist</span>
+        <div class="piece-title" style="margin-bottom:4px;">The Cancer Letter Podcast</div>
+        <p class="piece-desc">Weekly episodes &mdash; In the Headlines, The Directors, and special segments. Listen to the full run.</p>
+      </div>
+      <span style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:#5E7059;white-space:nowrap;">Open &rarr;</span>
+    </a>
+  </div>
+
+  <p class="subpage-section-label">Featured episodes</p>
+  <div class="piece-grid">
+    <div class="placeholder-note">Placeholder cards &mdash; drop in links to specific episodes you want to feature. You can paste a YouTube link into each card's href in podcast.html.</div>
+
+    <a href="#" class="piece-card">
+      <span class="piece-tag">In the Headlines</span>
+      <div class="piece-title">Episode title goes here</div>
+      <p class="piece-desc">A short line on what this episode covered and why it stands out.</p>
+      <div class="piece-meta">The Cancer Letter Podcast</div>
+    </a>
+
+    <a href="#" class="piece-card">
+      <span class="piece-tag">Featured</span>
+      <div class="piece-title">Episode title goes here</div>
+      <p class="piece-desc">A short line on what this episode covered and why it stands out.</p>
+      <div class="piece-meta">The Cancer Letter Podcast</div>
+    </a>
+  </div>
+</section>
+
+<section style="padding:0 48px 72px;">
+  <div class="wide-cta">
+    <div class="wide-cta-text">Want me on your <em>show or panel?</em></div>
+    <a href="index.html#contact" class="wide-cta-btn">Work with me</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-heading">Let's work<br><em>together.</em></h2>
+      <p class="contact-sub">Open to freelance, editorial, and science communication projects.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:jacquelynacobb@gmail.com" class="contact-link">Email me</a>
+      <a href="https://www.linkedin.com/in/jacquelyn-cobb-301b8614b/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+      <a href="https://www.tiktok.com/@ambers_nook" target="_blank" rel="noopener" class="contact-link">TikTok</a>
+      <a href="https://www.youtube.com/playlist?list=PLmAD7tnQzU-Q879lF_7uVAln8bo0EsPZu" target="_blank" rel="noopener" class="contact-link">Podcast</a>
+    </div>
+  </div>
+  <hr class="footer-rule">
+  <div class="footer-bottom">
+    <span>&copy; 2026 Jacquelyn Cobb</span>
+    <span>Journalist &middot; Science Communicator &middot; Portland, Maine</span>
+  </div>
+</section>
+
+</body>
+</html>
